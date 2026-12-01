@@ -4,217 +4,558 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brasil - Uma História para Construir</title>
+<title>Brasil | Uma História para Construir</title>
+
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --bg:#080d0b;
+ --panel:#111d18;
+ --panel2:#172820;
+ --gold:#e6bd69;
+ --green:#38b879;
+ --text:#f3f4ec;
+ --muted:#9ba99e;
+ --line:rgba(230,189,105,.2);
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:#101914;color:#eee5d1;font-family:Georgia,serif}
-header{text-align:center;background:#1b3024;padding:20px;border-bottom:3px solid #c6a052}
-header h1{color:#e5bd67;margin:5px}
-main{max-width:1100px;margin:auto;padding:20px}
-h2,h3{color:#e5bd67}
-.card{background:#20372a;border:1px solid #806d43;border-radius:12px;padding:20px;margin:15px 0}
-button{background:#b9944c;color:#171b16;border:0;border-radius:7px;padding:12px 16px;margin:5px;cursor:pointer;font-weight:bold}
-button:hover{background:#e5bd67}
-button:disabled{opacity:.4;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.region{background:#304c37;padding:16px;border:1px solid #a38a4d;border-radius:9px;text-align:center;cursor:pointer}
-.region:hover,.era:hover{background:#405c42}
-.era{background:#304c37;padding:15px;border:1px solid #8b7546;border-radius:9px;text-align:left;cursor:pointer}
-.selected{outline:3px solid #e5bd67}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.stat{background:#304c37;padding:14px;border-radius:8px;text-align:center}
-.big{font-size:24px;color:#e5bd67}
-.hidden{display:none}
-#mapa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:550px;margin:20px auto}
-#mapa .region:nth-child(1){grid-column:2}
-#mapa .region:nth-child(2){grid-column:1}
-#mapa .region:nth-child(3){grid-column:2}
-#mapa .region:nth-child(4){grid-column:3}
-#mapa .region:nth-child(5){grid-column:2}
-small{color:#c9c0aa}
-footer{text-align:center;padding:25px;color:#aaa}
+
+body{
+ margin:0;
+ background:radial-gradient(ellipse at 50% -20%,#294735 0%,#101b15 45%,#080d0b 85%);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ min-height:100vh;
+}
+
+button{font:inherit;cursor:pointer}
+
+header{
+ padding:22px 6%;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:rgba(8,13,11,.85);
+ backdrop-filter:blur(15px);
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+.logo{
+ font-family:Rajdhani,sans-serif;
+ font-size:27px;
+ font-weight:700;
+ letter-spacing:3px;
+ color:var(--gold);
+}
+
+.logo span{color:white}
+
+.status{
+ color:var(--green);
+ font-size:12px;
+ letter-spacing:2px;
+}
+
+main{max-width:1250px;margin:auto;padding:30px 20px}
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ padding:45px 30px;
+ border:1px solid var(--line);
+ border-radius:22px;
+ background:linear-gradient(115deg,#203e2d,#10251c 65%,#172d21);
+ box-shadow:0 20px 70px #0008;
+}
+
+.hero:after{
+ content:"🇧🇷";
+ position:absolute;
+ right:7%;
+ top:15px;
+ font-size:125px;
+ opacity:.12;
+}
+
+.hero h1{
+ font-family:Rajdhani,sans-serif;
+ font-size:clamp(35px,6vw,64px);
+ line-height:1;
+ margin:0;
+ color:var(--gold);
+ letter-spacing:3px;
+}
+
+.hero p{color:#c3d0c4;max-width:600px;line-height:1.7}
+
+.tag{
+ color:var(--green);
+ font-size:11px;
+ letter-spacing:3px;
+ font-weight:800;
+}
+
+h2,h3{font-family:Rajdhani,sans-serif}
+
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:35px 0 15px;
+}
+
+.section-title h2{font-size:26px;margin:0}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:14px;
+}
+
+.era{
+ background:linear-gradient(145deg,#1b3024,#111c17);
+ border:1px solid #344b39;
+ border-radius:15px;
+ padding:20px;
+ color:white;
+ text-align:left;
+ transition:.25s;
+ min-height:135px;
+}
+
+.era:hover{
+ transform:translateY(-5px);
+ border-color:var(--gold);
+ background:#263e2d;
+}
+
+.era.selected{
+ border:2px solid var(--gold);
+ box-shadow:0 0 25px #e6bd6933;
+}
+
+.era strong{
+ display:block;
+ color:var(--gold);
+ font-size:24px;
+ margin-bottom:9px;
+}
+
+.era small{color:var(--muted);line-height:1.5}
+
+.primary{
+ background:linear-gradient(100deg,#b58b40,#f0d18a);
+ color:#172016;
+ border:0;
+ border-radius:9px;
+ padding:15px 25px;
+ font-weight:800;
+ letter-spacing:1px;
+ transition:.2s;
+}
+
+.primary:hover{transform:scale(1.03);filter:brightness(1.1)}
+
+.secondary{
+ background:#263c2d;
+ color:white;
+ border:1px solid #55705a;
+ padding:13px 20px;
+ border-radius:9px;
+}
+
+.hidden{display:none!important}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin:20px 0;
+}
+
+.stat{
+ background:linear-gradient(145deg,#1b3024,#101b15);
+ border:1px solid var(--line);
+ border-radius:13px;
+ padding:17px;
+}
+
+.stat label{font-size:11px;color:var(--muted);letter-spacing:1px}
+.stat strong{display:block;font-size:27px;color:var(--gold);margin-top:7px}
+
+.layout{
+ display:grid;
+ grid-template-columns:1.4fr 1fr;
+ gap:17px;
+}
+
+.panel{
+ background:linear-gradient(145deg,#17271e,#101913);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:22px;
+ margin-bottom:16px;
+}
+
+.panel h2{color:var(--gold);margin-top:0;font-size:24px}
+
+.event-label{
+ color:var(--green);
+ font-size:11px;
+ letter-spacing:2px;
+ font-weight:800;
+}
+
+.event-title{font-size:29px;margin:10px 0}
+
+.description{color:#c1cbbf;line-height:1.8}
+
+.map{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin:20px 0;
+}
+
+.region{
+ min-height:80px;
+ background:#243d2c;
+ color:white;
+ border:1px solid #48614a;
+ border-radius:10px;
+ font-weight:700;
+ transition:.2s;
+}
+
+.region:hover,.region.active{
+ background:#526c3d;
+ border-color:var(--gold);
+ color:#fff1c6;
+}
+
+.region:nth-child(1){grid-column:2}
+.region:nth-child(2){grid-column:1}
+.region:nth-child(3){grid-column:2}
+.region:nth-child(4){grid-column:3}
+.region:nth-child(5){grid-column:2}
+
+.choice{
+ width:100%;
+ text-align:left;
+ background:#20372a;
+ color:white;
+ border:1px solid #456048;
+ border-radius:10px;
+ padding:16px;
+ margin:7px 0;
+ transition:.2s;
+}
+
+.choice:hover:not(:disabled){
+ background:#304b35;
+ border-color:var(--gold);
+ transform:translateX(4px);
+}
+
+.choice:disabled{opacity:.55;cursor:default}
+
+.result{
+ color:var(--green);
+ min-height:25px;
+ line-height:1.6;
+}
+
+.progress{
+ background:#29362c;
+ height:7px;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:12px;
+}
+
+.progress div{
+ background:linear-gradient(90deg,#32975e,#e6bd69);
+ height:100%;
+ width:0%;
+ transition:.4s;
+}
+
+footer{
+ text-align:center;
+ padding:35px 15px;
+ border-top:1px solid var(--line);
+ color:var(--muted);
+ line-height:2;
+}
+
+footer strong{color:var(--gold)}
+
+@media(max-width:750px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .layout{grid-template-columns:1fr}
+ header{padding:16px}
+ .hero{padding:30px 20px}
+ .hero:after{font-size:80px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>🇧🇷 BRASIL</h1>
-<h3>UMA HISTÓRIA PARA CONSTRUIR</h3>
-<p>Seu país. Suas decisões. Seu futuro.</p>
+ <div class="logo">BRASIL<span>.</span></div>
+ <div class="status">● SISTEMA ONLINE</div>
 </header>
 
 <main>
 
-<section id="inicio" class="card">
-<h2>Bem-vindo, governante!</h2>
-<p>Escolha um período histórico e comece sua campanha pela história do Brasil.</p>
-<h3>Escolha sua época:</h3>
-<div class="grid" id="epocas"></div>
-<br>
-<button onclick="iniciar()">INICIAR CAMPANHA</button>
-<p id="aviso"></p>
+<section id="menu">
+
+ <div class="hero">
+  <div class="tag">EDIÇÃO HISTÓRICA • VERSÃO 3.0</div>
+  <h1>UMA HISTÓRIA<br>PARA CONSTRUIR</h1>
+  <p>Assuma o controle da história brasileira. Conheça os grandes acontecimentos, tome decisões e construa o futuro de uma nação.</p>
+  <p>🇧🇷 Estratégia • História • Política • Economia</p>
+ </div>
+
+ <div class="section-title">
+  <h2>ESCOLHA SUA CAMPANHA</h2>
+  <span class="tag">07 PERÍODOS</span>
+ </div>
+
+ <div class="grid" id="epocas"></div>
+
+ <div style="text-align:center;margin:30px">
+  <button class="primary" onclick="iniciar()">INICIAR CAMPANHA ➜</button>
+  <p id="aviso" style="color:var(--muted)"></p>
+ </div>
+
+ <div class="panel">
+  <div class="event-label">SOBRE O PROJETO</div>
+  <h2>Uma viagem pela história do Brasil</h2>
+  <p class="description">Um jogo independente de estratégia inspirado nos acontecimentos históricos brasileiros. Suas decisões criam diferentes resultados dentro das campanhas.</p>
+ </div>
 </section>
 
 <section id="jogo" class="hidden">
 
-<div class="stats">
-<div class="stat">📅 Ano <div class="big" id="ano">1500</div></div>
-<div class="stat">💰 Economia <div class="big" id="economia">100</div></div>
-<div class="stat">👥 População <div class="big" id="populacao">50</div></div>
-<div class="stat">⭐ Estabilidade <div class="big" id="estabilidade">70</div></div>
-</div>
+ <div class="section-title">
+  <h2 id="nomeEpoca">BRASIL COLÔNIA</h2>
+  <button class="secondary" onclick="voltar()">← MENU</button>
+ </div>
 
-<div class="card">
-<h2 id="periodo">Brasil Colônia</h2>
-<h3 id="titulo">O início de uma nova época</h3>
-<p id="descricao"></p>
-</div>
+ <div class="stats">
+  <div class="stat"><label>📅 ANO</label><strong id="ano">1500</strong></div>
+  <div class="stat"><label>💰 ECONOMIA</label><strong id="economia">100</strong></div>
+  <div class="stat"><label>👥 POPULAÇÃO</label><strong id="populacao">50</strong></div>
+  <div class="stat"><label>⭐ ESTABILIDADE</label><strong id="estabilidade">70</strong></div>
+ </div>
 
-<div class="card">
-<h2>🗺️ Mapa estratégico do Brasil</h2>
-<p>Selecione uma região para conhecer sua importância.</p>
-<div id="mapa">
-<div class="region" onclick="regiao('Norte')">🌳 Norte</div>
-<div class="region" onclick="regiao('Nordeste')">🌵 Nordeste</div>
-<div class="region" onclick="regiao('Centro-Oeste')">🌾 Centro-Oeste</div>
-<div class="region" onclick="regiao('Sudeste')">🏙️ Sudeste</div>
-<div class="region" onclick="regiao('Sul')">🌲 Sul</div>
-</div>
-<p id="infoRegiao">Escolha uma região do Brasil.</p>
-</div>
+ <div class="layout">
 
-<div class="card">
-<h2>⚖️ Decisões do governo</h2>
-<p id="pergunta"></p>
-<button id="decisao1" onclick="decidir(1)"></button>
-<button id="decisao2" onclick="decidir(2)"></button>
-<p id="resultado"></p>
-<button onclick="proximo()">Próximo acontecimento ➜</button>
-</div>
+  <div>
+   <div class="panel">
+    <div class="event-label">ACONTECIMENTO HISTÓRICO</div>
+    <h2 class="event-title" id="titulo"></h2>
+    <p class="description" id="descricao"></p>
+    <div class="progress"><div id="barra"></div></div>
+    <small id="progresso"></small>
+   </div>
 
-<button onclick="voltar()">Voltar ao menu</button>
+   <div class="panel">
+    <div class="event-label">CONSELHO DE GOVERNO</div>
+    <h2>Qual será sua decisão?</h2>
+    <button class="choice" id="op1" onclick="decidir(1)"></button>
+    <button class="choice" id="op2" onclick="decidir(2)"></button>
+    <p class="result" id="resultado"></p>
+    <button class="primary" id="avancar" onclick="proximo()">PRÓXIMO ACONTECIMENTO ➜</button>
+   </div>
+  </div>
+
+  <div>
+   <div class="panel">
+    <div class="event-label">MAPA ESTRATÉGICO</div>
+    <h2>Território brasileiro</h2>
+    <p class="description">Explore as regiões do Brasil.</p>
+    <div class="map">
+     <button class="region" onclick="regiao('Norte',this)">🌳<br>NORTE</button>
+     <button class="region" onclick="regiao('Nordeste',this)">🌵<br>NORDESTE</button>
+     <button class="region" onclick="regiao('Centro-Oeste',this)">🌾<br>CENTRO-OESTE</button>
+     <button class="region" onclick="regiao('Sudeste',this)">🏙️<br>SUDESTE</button>
+     <button class="region" onclick="regiao('Sul',this)">🌲<br>SUL</button>
+    </div>
+    <p class="description" id="infoRegiao">Selecione uma região para descobrir sua importância histórica.</p>
+   </div>
+
+   <div class="panel">
+    <div class="event-label">RELATÓRIO NACIONAL</div>
+    <h2>Situação do país</h2>
+    <p>Economia: <strong id="statusEco">Estável</strong></p>
+    <p>Estabilidade: <strong id="statusEst">Boa</strong></p>
+    <p>Campanha: <strong id="statusCamp">Em andamento</strong></p>
+   </div>
+  </div>
+
+ </div>
 </section>
 
 </main>
 
-<footer>BRASIL: UMA HISTÓRIA PARA CONSTRUIR • 2026</footer>
+<footer>
+ <strong>BRASIL: UMA HISTÓRIA PARA CONSTRUIR</strong><br>
+ UM PROJETO INDEPENDENTE<br><br>
+ DESENVOLVIDO POR<br>
+ <strong>LOPES • ERICK • CAIO SAMURAI</strong><br>
+ © 2026 • TODOS OS DIREITOS RESERVADOS
+</footer>
 
 <script>
 const epocas=[
-{ano:1500,nome:"Brasil Colônia",desc:"O território era habitado por diversos povos indígenas antes da chegada dos portugueses.",eventos:[
-["Chegada dos portugueses","Em abril de 1500, a expedição de Pedro Álvares Cabral chegou ao território que hoje chamamos Brasil.","Estabelecer relações respeitosas com os povos indígenas","Priorizar a exploração colonial",10,5,-10,-5],
-["Início da colonização","Portugal começa a organizar a ocupação colonial do território.","Investir na administração","Priorizar a exploração econômica",10,5,20,-5]]},
-{ano:1822,nome:"Independência",desc:"O Brasil rompeu seus vínculos políticos com Portugal e iniciou uma nova etapa de sua história.",eventos:[
-["Independência do Brasil","Em 7 de setembro de 1822, Dom Pedro proclamou a Independência.","Organizar as instituições do novo país","Concentrar os poderes no governo",10,10,5,-10],
-["Primeiro Reinado","Dom Pedro I governa o Brasil após a Independência.","Buscar estabilidade política","Priorizar decisões centralizadas",10,10,5,-5]]},
-{ano:1889,nome:"Primeira República",desc:"A monarquia chegou ao fim e o Brasil passou a ser uma República.",eventos:[
+{ano:1500,nome:"Brasil Colônia",descricao:"A formação do território colonial e o início da colonização portuguesa.",eventos:[
+["Chegada dos portugueses","Em abril de 1500, a expedição de Pedro Álvares Cabral chegou ao território que hoje conhecemos como Brasil. Diversos povos indígenas já habitavam essas terras.","Estabelecer relações respeitosas com os povos indígenas","Priorizar a exploração colonial",10,5,-10,-5],
+["Início da colonização","A partir de 1530, Portugal intensificou a ocupação e a organização da colônia.","Investir na administração","Priorizar a exploração econômica",10,5,20,-5]
+]},
+{ano:1822,nome:"Independência",descricao:"A ruptura política com Portugal e a formação do Império brasileiro.",eventos:[
+["Independência do Brasil","Em 7 de setembro de 1822, Dom Pedro proclamou a Independência do Brasil.","Organizar as instituições do novo país","Concentrar os poderes no governo",10,10,5,-10],
+["Primeiro Reinado","Dom Pedro I governou o Brasil independente entre 1822 e 1831.","Buscar estabilidade política","Centralizar as decisões",10,10,5,-5]
+]},
+{ano:1889,nome:"Primeira República",descricao:"O fim da monarquia e o começo do período republicano.",eventos:[
 ["Proclamação da República","Em 15 de novembro de 1889, foi proclamada a República no Brasil.","Fortalecer as instituições republicanas","Concentrar poder político",10,10,5,-10],
-["República Velha","O país vive um período marcado pelo poder das oligarquias estaduais.","Ampliar a participação política","Manter o poder das oligarquias",5,10,10,-5]]},
-{ano:1930,nome:"Era Vargas",desc:"Getúlio Vargas chegou ao poder após a Revolução de 1930.",eventos:[
-["Revolução de 1930","Uma mudança política encerra a Primeira República e leva Vargas ao poder.","Investir na indústria","Manter a economia dependente do setor agrícola",15,5,10,0],
-["Estado Novo","Em 1937, Vargas instaurou uma ditadura que durou até 1945.","Preparar uma transição democrática","Manter o governo autoritário",5,10,10,-15]]},
-{ano:1964,nome:"Ditadura Militar",desc:"Um golpe civil-militar instaurou uma ditadura que durou até 1985.",eventos:[
-["Regime militar","O Brasil vive um período de autoritarismo, censura e restrição de direitos.","Defender a redemocratização","Manter o regime autoritário",5,10,5,-15],
-["Abertura política","O processo de abertura política avança durante o final da ditadura.","Ampliar a participação democrática","Adiar a abertura política",5,10,10,-10]]},
-{ano:1985,nome:"Nova República",desc:"O Brasil inicia a transição para um governo civil e democrático.",eventos:[
-["Redemocratização","O país volta a ter um governo civil após duas décadas de ditadura.","Fortalecer a democracia","Concentrar decisões no Executivo",10,10,10,-10],
-["Constituição de 1988","A nova Constituição estabelece direitos e garantias fundamentais.","Ampliar os direitos sociais","Reduzir a participação popular",5,10,10,-5]]},
-{ano:2026,nome:"Brasil Atual",desc:"O Brasil enfrenta desafios econômicos, sociais e ambientais.",eventos:[
-["Desafios nacionais","O país precisa conciliar desenvolvimento econômico, democracia e proteção ambiental.","Investir em educação e infraestrutura","Priorizar apenas o crescimento econômico",10,10,10,-5]]}
+["República Velha","O país viveu um período marcado pelo poder das oligarquias estaduais.","Ampliar a participação política","Manter o poder das oligarquias",5,10,10,-5]
+]},
+{ano:1930,nome:"Era Vargas",descricao:"A chegada de Getúlio Vargas ao poder e as transformações políticas e econômicas.",eventos:[
+["Revolução de 1930","Uma mudança política encerrou a Primeira República e levou Getúlio Vargas ao poder.","Investir na indústria","Manter a dependência agrícola",15,5,10,0],
+["Estado Novo","Em 1937, Vargas instaurou uma ditadura que durou até 1945.","Preparar uma transição democrática","Manter o governo autoritário",5,10,10,-15]
+]},
+{ano:1964,nome:"Ditadura Militar",descricao:"O regime autoritário iniciado em 1964 e o processo de redemocratização.",eventos:[
+["Regime militar","O Brasil viveu um período de autoritarismo, censura e restrição de direitos.","Defender a redemocratização","Manter o regime autoritário",5,10,5,-15],
+["Abertura política","O processo de abertura política avançou durante o final da ditadura.","Ampliar a participação democrática","Adiar a abertura política",5,10,10,-10]
+]},
+{ano:1985,nome:"Nova República",descricao:"A retomada do governo civil e a consolidação democrática.",eventos:[
+["Redemocratização","O país voltou a ter um governo civil após duas décadas de ditadura.","Fortalecer a democracia","Concentrar decisões no Executivo",10,10,10,-10],
+["Constituição de 1988","A Constituição estabeleceu direitos e garantias fundamentais.","Ampliar os direitos sociais","Reduzir a participação popular",5,10,10,-5]
+]},
+{ano:2026,nome:"Brasil Atual",descricao:"Os desafios contemporâneos de uma nação diversa e democrática.",eventos:[
+["Desafios nacionais","O país precisa conciliar desenvolvimento econômico, democracia e proteção ambiental.","Investir em educação e infraestrutura","Priorizar apenas o crescimento econômico",10,10,10,-5]
+]}
 ];
 
-let epocaEscolhida=0,eventoAtual=0;
-let economia=100,populacao=50,estabilidade=70;
-let respondeu=false;
-
 const regioes={
-"Norte":"A região Norte possui a maior parte da Floresta Amazônica e grande diversidade cultural e ambiental.",
+"Norte":"A região Norte abriga grande parte da Floresta Amazônica e possui enorme diversidade ambiental e cultural.",
 "Nordeste":"O Nordeste teve papel central na economia açucareira colonial e possui uma história cultural muito rica.",
 "Centro-Oeste":"O Centro-Oeste ganhou importância com a expansão territorial, a mineração e a construção de Brasília.",
 "Sudeste":"O Sudeste foi central nos ciclos do ouro, do café e na industrialização brasileira.",
-"Sul":"O Sul tem uma história marcada pela agricultura, imigração e diversidade cultural."
+"Sul":"O Sul possui uma história marcada pela agricultura, imigração e diversidade cultural."
 };
 
-function montarEpocas(){
- document.getElementById("epocas").innerHTML=epocas.map((e,i)=>
- `<button class="era" onclick="escolher(${i})" id="era${i}">
- <b>${e.ano}</b><br>${e.nome}</button>`).join("");
+let selecionada=0,evento=0;
+let economia=100,populacao=50,estabilidade=70;
+let respondeu=false,finalizado=false;
+
+function montarMenu(){
+ document.getElementById("epocas").innerHTML=epocas.map((e,i)=>`
+ <button class="era ${i===selecionada?'selected':''}" onclick="selecionar(${i})">
+ <strong>${e.ano}</strong>${e.nome}<br><small>${e.descricao}</small>
+ </button>`).join("");
 }
-function escolher(i){
- epocaEscolhida=i;
- document.querySelectorAll(".era").forEach(b=>b.classList.remove("selected"));
- document.getElementById("era"+i).classList.add("selected");
- document.getElementById("aviso").innerText="Época escolhida: "+epocas[i].nome;
+
+function selecionar(i){
+ selecionada=i;
+ document.getElementById("aviso").innerText="Campanha selecionada: "+epocas[i].nome;
+ montarMenu();
 }
+
 function iniciar(){
- if(epocaEscolhida===null){return}
- economia=100;populacao=50;estabilidade=70;eventoAtual=0;
- document.getElementById("inicio").classList.add("hidden");
+ evento=0;
+ economia=100;populacao=50;estabilidade=70;
+ finalizado=false;
+ document.getElementById("menu").classList.add("hidden");
  document.getElementById("jogo").classList.remove("hidden");
- carregarEvento();
+ carregar();
  atualizar();
 }
-function carregarEvento(){
- let e=epocas[epocaEscolhida].eventos[eventoAtual];
- document.getElementById("ano").innerText=epocas[epocaEscolhida].ano;
- document.getElementById("periodo").innerText=epocas[epocaEscolhida].nome;
+
+function carregar(){
+ let e=epocas[selecionada].eventos[evento];
+ document.getElementById("nomeEpoca").innerText=epocas[selecionada].nome;
+ document.getElementById("ano").innerText=epocas[selecionada].ano;
  document.getElementById("titulo").innerText=e[0];
  document.getElementById("descricao").innerText=e[1];
- document.getElementById("pergunta").innerText="Qual será sua decisão?";
- document.getElementById("decisao1").innerText=e[2];
- document.getElementById("decisao2").innerText=e[3];
+ document.getElementById("op1").innerText="01 — "+e[2];
+ document.getElementById("op2").innerText="02 — "+e[3];
  document.getElementById("resultado").innerText="";
- document.getElementById("decisao1").disabled=false;
- document.getElementById("decisao2").disabled=false;
+ document.getElementById("op1").disabled=false;
+ document.getElementById("op2").disabled=false;
+ document.getElementById("avancar").innerText="PRÓXIMO ACONTECIMENTO ➜";
+ document.getElementById("avancar").disabled=false;
  respondeu=false;
+ let total=epocas[selecionada].eventos.length;
+ document.getElementById("progresso").innerText="ACONTECIMENTO "+(evento+1)+" DE "+total;
+ document.getElementById("barra").style.width=((evento+1)/total*100)+"%";
 }
+
 function decidir(n){
- if(respondeu)return;
+ if(respondeu||finalizado)return;
  respondeu=true;
- let e=epocas[epocaEscolhida].eventos[eventoAtual];
- let indice=n===1?4:6;
- economia=Math.max(0,economia+e[indice]);
- estabilidade=Math.max(0,Math.min(100,estabilidade+e[indice+1]));
- document.getElementById("resultado").innerText=
- n===1?"Decisão tomada! Seu governo investiu na primeira opção.":"Decisão tomada! Seu governo escolheu a segunda opção.";
- document.getElementById("decisao1").disabled=true;
- document.getElementById("decisao2").disabled=true;
+ let e=epocas[selecionada].eventos[evento];
+ let i=n===1?4:6;
+ economia=Math.max(0,economia+e[i]);
+ estabilidade=Math.max(0,Math.min(100,estabilidade+e[i+1]));
+ document.getElementById("resultado").innerText="DECISÃO REGISTRADA — Seu governo escolheu: "+e[n===1?2:3]+".";
+ document.getElementById("op1").disabled=true;
+ document.getElementById("op2").disabled=true;
  atualizar();
 }
+
+function proximo(){
+ if(!respondeu)return;
+ evento++;
+ if(evento>=epocas[selecionada].eventos.length){
+ finalizado=true;
+ document.getElementById("titulo").innerText="CAMPANHA CONCLUÍDA!";
+ document.getElementById("descricao").innerText="Você concluiu esta campanha histórica. Volte ao menu para explorar outra época do Brasil.";
+ document.getElementById("op1").classList.add("hidden");
+ document.getElementById("op2").classList.add("hidden");
+ document.getElementById("avancar").innerText="CAMPANHA FINALIZADA";
+ document.getElementById("avancar").disabled=true;
+ document.getElementById("resultado").innerText="Sua campanha chegou ao fim!";
+ document.getElementById("statusCamp").innerText="Concluída";
+ document.getElementById("progresso").innerText="100% CONCLUÍDO";
+ document.getElementById("barra").style.width="100%";
+ return;
+ }
+ carregar();
+}
+
 function atualizar(){
  document.getElementById("economia").innerText=economia;
  document.getElementById("populacao").innerText=populacao;
  document.getElementById("estabilidade").innerText=estabilidade;
+ document.getElementById("statusEco").innerText=economia>=100?"Forte":economia>=50?"Estável":"Em crise";
+ document.getElementById("statusEst").innerText=estabilidade>=70?"Boa":estabilidade>=40?"Atenção":"Crítica";
 }
-function proximo(){
- if(!respondeu){
- document.getElementById("resultado").innerText="Escolha uma decisão antes de avançar!";
- return;
- }
- eventoAtual++;
- if(eventoAtual>=epocas[epocaEscolhida].eventos.length){
- document.getElementById("titulo").innerText="Campanha concluída!";
- document.getElementById("descricao").innerText="Você terminou os acontecimentos desta campanha. Volte ao menu para escolher outra época.";
- document.getElementById("pergunta").innerText="Fim da campanha.";
- document.getElementById("decisao1").style.display="none";
- document.getElementById("decisao2").style.display="none";
- document.getElementById("resultado").innerText="";
- return;
- }
- carregarEvento();
-}
-function regiao(nome){
+
+function regiao(nome,botao){
+ document.querySelectorAll(".region").forEach(b=>b.classList.remove("active"));
+ botao.classList.add("active");
  document.getElementById("infoRegiao").innerText=nome+": "+regioes[nome];
 }
+
 function voltar(){
  document.getElementById("jogo").classList.add("hidden");
- document.getElementById("inicio").classList.remove("hidden");
- document.getElementById("decisao1").style.display="";
- document.getElementById("decisao2").style.display="";
- montarEpocas();
+ document.getElementById("menu").classList.remove("hidden");
+ document.getElementById("op1").classList.remove("hidden");
+ document.getElementById("op2").classList.remove("hidden");
+ document.getElementById("statusCamp").innerText="Em andamento";
 }
-montarEpocas();
-escolher(0);
+
+montarMenu();
 </script>
+
 </body>
 </html>
