@@ -316,8 +316,7 @@ function makeDecision(i){
  state.stability=clamp(state.stability+delta[2]);
  state.congress=clamp(state.congress+delta[3]);
  state.decisions++;
- const yearStep=state.name==="Brasil Atual"?1:Math.max(1,Math.round((Number(state.years.split("–")[1])-state.year)/12));
- state.year+=yearStep;
+state.year += 1;
  const reaction=state.approval>=65?"A decisão foi bem recebida por boa parte da população.":state.approval>=45?"A reação foi dividida: alguns apoiam, outros criticam.":"A medida provocou forte insatisfação popular.";
  lastResult=e[3][i]+" "+reaction;
  logLines.push(e[0]+": "+e[2][i]+". "+reaction);
